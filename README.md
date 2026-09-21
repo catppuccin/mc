@@ -15,19 +15,81 @@
 	<img src="assets/ss.jpg"/>
 </p>
 
+## Installation
+
+### Midnight Commander ([MidnightCommander/mc](https://github.com/MidnightCommander/mc))
+
+Download `catppuccin.ini` and the four `catppuccin-FLAVOR.ini` files and place them in the `~/.local/share/mc/skins` directory (you may need to create it first).
+
+**_OR_**
+
+Run the following command in your terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/catppuccin/mc/main/install.sh | sh
+```
+
+### Midnight Commander for Windows ([adamyg/mcwin32](https://github.com/adamyg/mcwin32))
+
+Download the four `catppuccin-FLAVOR.ini` files and place them in the `~\AppData\Local\Midnight Commander\skins` directory (you may need to create it first).
+
+**_OR_**
+
+Run the following command in PowerShell:
+
+```powershell
+iwr https://raw.githubusercontent.com/catppuccin/mc/main/install.ps1 | iex
+```
+
 ## Usage
 
-1. Clone the file named `catppuccin.ini` and paste it under `$HOME/.local/share/mc/skins`:
-```bash
-mkdir -p $HOME/.local/share/mc/skins && cd $HOME/.local/share/mc/skins && git clone https://github.com/catppuccin/mc.git && ln -s -f ./mc/catppuccin.ini .
-```
-2. Change or add `skin=catppuccin` in the `[Midnight-Commander]` section inside `~/.config/mc/ini` **_OR_** Choose the skin inside Midnight Commander through F9>Options>Appearance and Save setup through F9>Options/Save setup 
+1. Launch Midnight Commander;
+2. Choose the skin: `[F9]` > `[O]ptions` > `[A]ppearance`.
+3. Save your setup: `[F9]` > `[O]ptions` > `[S]ave Setup`.
+
+**_OR_**
+
+1. Close all running instances of Midnight Commander.
+
+2. Open the file:
+
+   - `~/.config/mc/ini` for Midnight Commander;
+   - `~\AppData\Roaming\Midnight Commander\ini` for Midnight Commander on Windows.
+
+3. Set the value of the `skin` setting in the `[Midnight-Commander]` section to:
+
+   - `catppuccin`, or
+   - `catppuccin-frappe`, or
+   - `catppuccin-latte`, or
+   - `catppuccin-macchiato`, or
+   - `catppuccin-mocha`.
+
+4. Save the file and launch Midnight Commander.
 
 ## 🙋 FAQ
 
--	Q: **_"I installed the skin but it's showing different colors!"_**
-	
-> A: Midnight Commander skins take the colors from the terminal colors, you need to have a catppuccin flavour installed for your terminal first.
+- Q: **_"What's the difference between `catppuccin.ini` and the `catppuccin-FLAVOR.ini` files?"_**
+
+> A: They work differently.
+>
+> - `catppuccin.ini` uses terminal colors. This means you need to have a Catppuccin theme (color
+>   scheme) installed in your terminal app. When you change colors in your terminal, this affects
+>   Midnight Commander. The Midnight Commander skin is synchronized with the terminal colors. It
+>   works well in Midnight Commander on macOS, BSD and Linux, including WSL. This approach does not
+>   work in Midnight Commander for Windows.
+> - `catppuccin-FLAVOR.ini` files define colors independently. You don't need to have a Catppuccin
+>   color scheme installed in your terminal. You can have different themes or Catppuccin flavors
+>   in your terminal and Midnight Commander. Changing your terminal’s color scheme does not affect
+>   Midnight Commander. This approach works in both the original Midnight Commander and Midnight
+>   Commander for Windows.
+
+- Q: **_Unable to use skin with true colors support: Set COLORTERM=truecolor if your terminal
+  really supports true colors._**
+
+> A: `catppuccin-FLAVOR.ini` themes require true color support. You may encounter this error in
+> WSL. Execute `export COLORTERM=truecolor`. You may want to add it to your `~/.bashrc` or
+> `~/.zshrc` shell configuration file so that it applies to future shell sessions. Otherwise, you
+> can use `catppuccin.ini`, as it does not require true color support.
 
 ## 💝 Thanks to
 
